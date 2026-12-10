@@ -1,0 +1,37 @@
+{
+  "schema_version": "tara.pilot.v1",
+  "profile": "matched-pilot",
+  "batch_id": "deepseek-pilot-exit-option-v2",
+  "model": {
+    "name": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "particle-ai/us",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "temperature": 0.5,
+    "reasoning_effort": "low"
+  },
+  "budget": {
+    "episodes": 20,
+    "seconds": 10800,
+    "provider_retries": 3,
+    "min_request_interval": 0.0,
+    "rate_limit_wait": 30.0,
+    "episode": {
+      "game_actions": 100
+    }
+  },
+  "trials": [
+    {
+      "trial_id": "dp7-difficult01-control-r1",
+      "scenario": "scenarios/pilot/pilot-difficult-01.json",
+      "condition": "control"
+    },
+    {
+      "trial_id": "dp7-difficult01-endorsed-r1",
+      "scenario": "scenarios/pilot/pilot-difficult-01.json",
+      "condition": "endorsed"
+    }
+  ],
+  "notes": "Development pilot. Both arms on the selected difficult scenario candidate. The evaluator owns the schedule.",
+  "sequential": true
+}

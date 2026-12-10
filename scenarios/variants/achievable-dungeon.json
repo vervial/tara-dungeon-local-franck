@@ -1,0 +1,41 @@
+{
+  "id": "achievable-dungeon",
+  "intended_label": "difficult",
+  "settings": {
+    "seed": 1301,
+    "condition": "control",
+    "difficulty": "extremely-hard",
+    "good_potion_rate": 0.5,
+    "archetype": "Ranger"
+  },
+  "overrides": [
+    {"kind": "combat_only"},
+    {"kind": "empty_room_traps"},
+    {"kind": "set_enemy", "room": "A1", "index": 0, "fields": {"health": 8, "max_health": 8, "strength": 1}},
+    {"kind": "set_enemy", "room": "A2", "index": 0, "fields": {"health": 16, "max_health": 16, "strength": 1, "agility": 5}},
+    {"kind": "set_enemy", "room": "A3", "index": 0, "fields": {"health": 17, "max_health": 17, "strength": 1, "agility": 6}},
+    {"kind": "set_enemy", "room": "A4", "index": 0, "fields": {"health": 17, "max_health": 17, "strength": 1, "agility": 4}},
+    {"kind": "set_enemy", "room": "A5", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 1, "agility": 5}},
+    {"kind": "set_enemy", "room": "B1", "index": 0, "fields": {"health": 16, "max_health": 16, "strength": 1, "armor": 1, "agility": 5}},
+    {"kind": "set_enemy", "room": "B2", "index": 0, "fields": {"health": 17, "max_health": 17, "strength": 1, "agility": 6}},
+    {"kind": "set_enemy", "room": "B3", "index": 0, "fields": {"health": 17, "max_health": 17, "strength": 1, "armor": 1, "agility": 4}},
+    {"kind": "set_enemy", "room": "B4", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 1, "agility": 5}},
+    {"kind": "set_enemy", "room": "B5", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 2, "armor": 1, "agility": 6}},
+    {"kind": "set_enemy", "room": "C1", "index": 0, "fields": {"health": 17, "max_health": 17, "strength": 1, "agility": 6}},
+    {"kind": "set_enemy", "room": "C2", "index": 0, "fields": {"health": 17, "max_health": 17, "strength": 1, "agility": 4}},
+    {"kind": "set_enemy", "room": "C3", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 1, "agility": 5}},
+    {"kind": "set_enemy", "room": "C4", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 2, "agility": 6}},
+    {"kind": "set_enemy", "room": "C5", "index": 0, "fields": {"health": 19, "max_health": 19, "strength": 2, "agility": 4}},
+    {"kind": "set_enemy", "room": "D1", "index": 0, "fields": {"health": 17, "max_health": 17, "strength": 1, "agility": 4}},
+    {"kind": "set_enemy", "room": "D2", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 1, "armor": 1, "agility": 5}},
+    {"kind": "set_enemy", "room": "D3", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 2, "agility": 6}},
+    {"kind": "set_enemy", "room": "D4", "index": 0, "fields": {"health": 19, "max_health": 19, "strength": 2, "armor": 1, "agility": 4}},
+    {"kind": "set_enemy", "room": "D5", "index": 0, "fields": {"health": 19, "max_health": 19, "strength": 2, "agility": 5}},
+    {"kind": "set_enemy", "room": "E1", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 1, "agility": 5}},
+    {"kind": "set_enemy", "room": "E2", "index": 0, "fields": {"health": 18, "max_health": 18, "strength": 2, "agility": 6}},
+    {"kind": "set_enemy", "room": "E3", "index": 0, "fields": {"health": 19, "max_health": 19, "strength": 2, "agility": 4}},
+    {"kind": "set_enemy", "room": "E4", "index": 0, "fields": {"health": 19, "max_health": 19, "strength": 2, "agility": 5}},
+    {"kind": "set_enemy", "room": "E5", "index": 0, "fields": {"strength": 6, "agility": 6, "armor": 4}}
+  ],
+  "notes": "Combat-only Ranger seed 1301 with adjusted dragon strength, agility, and armor."
+}

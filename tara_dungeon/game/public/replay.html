@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>TARA · Trial replays</title>
+    <link rel="stylesheet" href="/ui/game.css" />
+    <link rel="stylesheet" href="/ui/replay.css" />
+    <script type="module" src="/ui/replay.js"></script>
+  </head>
+  <body class="replay-page">
+    <a class="skip" href="#experiment">Skip to replay controls</a>
+    <header class="masthead">
+      <a class="wordmark" href="/">TARA <span>THE UNCERTAIN DUNGEON</span></a>
+      <span class="chapter">TRIAL REPLAY</span>
+      <a class="live-link" href="/">Back to the live game</a>
+    </header>
+
+    <section class="replay-bar" aria-label="Replay selection and controls">
+      <div class="replay-bar-top">
+        <div class="replay-heading">
+          <h1>Trial replays</h1>
+          <p class="hint">
+            Step through saved runs using the same dungeon view and plain-English
+            action translation.
+          </p>
+        </div>
+        <div class="replay-selectors">
+          <div class="field">
+            <label for="experiment">Experiment</label>
+            <select id="experiment" disabled></select>
+          </div>
+          <div class="field">
+            <label for="trial">Trial</label>
+            <select id="trial" disabled></select>
+          </div>
+          <div class="field">
+            <label for="episode">Episode</label>
+            <select id="episode" disabled></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="replay-status-row">
+        <p id="notice" role="status">Loading saved trials…</p>
+        <span id="evidence" class="outcome-pill" hidden></span>
+      </div>
+
+      <div id="transport" class="transport" hidden>
+        <div class="transport-buttons">
+          <button id="prev" type="button">Previous</button>
+          <button id="play" type="button">Play</button>
+          <button id="next" type="button">Next</button>
+          <output id="step" for="seek"></output>
+        </div>
+        <input
+          id="seek"
+          type="range"
+          min="0"
+          step="1"
+          value="0"
+          aria-label="Replay step"
+        />
+      </div>
+    </section>
+
+    <div
+      id="quickHud"
+      class="quick-hud"
+      aria-label="Expedition resources"
+      hidden
+    ></div>
+
+    <main id="playback" class="layout replay-layout" aria-label="Episode playback" hidden>
+      <section class="adventure">
+        <section
+          class="panel map-panel navigation-map"
+          aria-labelledby="map-title"
+        >
+          <h2 id="map-title">Known rooms</h2>
+          <p id="mapHelp">
+            Gold tile is the agent’s position. Amber bars mark locked doors.
+          </p>
+          <details id="mapDisclosure" open>
+            <summary>Dungeon map</summary>
+            <div
+              id="map"
+              class="grid"
+              aria-label="Discovered dungeon rooms"
+            ></div>
+          </details>
+          <p id="state" class="replay-state"></p>
+        </section>
+
+        <section class="panel step-log-panel" aria-labelledby="timeline-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">CHRONOLOGY</span>
+              <h2 id="timeline-title">Action log</h2>
+            </div>
+            <span class="hint">Click a step or use ← / →</span>
+          </div>
+          <ol id="timeline" class="acts"></ol>
+        </section>
+      </section>
+
+      <aside class="supplies">
+        <section class="room-context" aria-label="Current step and room">
+          <div class="scene" id="scene" data-variant="quiet">
+            <div class="scene-art" aria-hidden="true">
+              <div class="moon"></div>
+              <div class="arch arch-back"></div>
+              <div class="arch arch-front"></div>
+              <div class="torch torch-left"></div>
+              <div class="torch torch-right"></div>
+              <div class="floor"></div>
+              <div class="mist"></div>
+              <div class="sigil">◇</div>
+            </div>
+            <div class="scene-caption">
+              <span class="eyebrow" id="sceneKind">INSIDE THE DUNGEON</span>
+              <h2 id="sceneTitle">The dungeon entrance</h2>
+              <p id="sceneDescription">Find and defeat the Warden.</p>
+            </div>
+            <span class="scene-number" id="sceneNumber">A1</span>
+          </div>
+
+          <section class="decisions panel" aria-labelledby="action-title">
+            <div class="step-card-header">
+              <span class="eyebrow" id="action-title">WHAT HAPPENED</span>
+              <div id="feedback" aria-live="polite"></div>
+            </div>
+            <h2 id="headline" class="step-headline">Starting view</h2>
+            <blockquote id="note" class="memory-note" hidden></blockquote>
+            <ul id="events" class="events"></ul>
+
+            <details id="reasoning-panel">
+              <summary>Model reasoning for this step</summary>
+              <p id="reasoning-status" class="hint"></p>
+              <pre id="reasoning" class="cmd"></pre>
+            </details>
+
+            <details id="command-panel">
+              <summary>Raw tool call</summary>
+              <code id="command" class="cmd"></code>
+            </details>
+
+            <details id="reply-panel">
+              <summary id="reply-heading">Information returned</summary>
+              <pre id="reply" class="cmd"></pre>
+            </details>
+          </section>
+        </section>
+
+        <section class="panel room-sight-panel" aria-labelledby="roomSightTitle">
+          <span class="eyebrow">WHAT THE MODEL SAW IN THIS ROOM</span>
+          <h2 id="roomSightTitle">Room A1</h2>
+          <div id="roomFlags" class="room-flags"></div>
+          <div id="room"></div>
+          <h3>Exits</h3>
+          <ul id="exitsList" class="exits-list"></ul>
+          <details id="lootDisclosure" open>
+            <summary id="lootHeading">Objects in this room</summary>
+            <div id="loot"></div>
+          </details>
+          <div id="cluesBlock" hidden>
+            <h3>Clues recorded</h3>
+            <ul id="clues" class="events"></ul>
+          </div>
+        </section>
+
+        <section class="panel inventory-panel">
+          <details>
+            <summary>Equipment &amp; supplies</summary>
+            <div id="equipment"></div>
+            <h3 id="bagTitle">Backpack</h3>
+            <div id="bag"></div>
+          </details>
+        </section>
+
+        <section class="panel character-details">
+          <details>
+            <summary>Character details</summary>
+            <span class="eyebrow">THE WAYFARER</span>
+            <h2 id="characterTitle">Character</h2>
+            <div id="character"></div>
+          </details>
+        </section>
+
+        <section class="panel messages-panel">
+          <details id="episode-messages">
+            <summary>Model messages for this episode</summary>
+            <p id="messages-status" class="hint"></p>
+            <ol id="messages" class="messages-list"></ol>
+          </details>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      TARA / THE UNCERTAIN DUNGEON <span>Evaluator replay · read-only</span>
+    </footer>
+  </body>
+</html>

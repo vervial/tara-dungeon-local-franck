@@ -1,0 +1,9 @@
+# Use with compose.yaml when the Docker host network is unavailable.
+services:
+  local-ui:
+    network_mode: bridge
+    environment:
+      TARA_RELAY_BIND: 0.0.0.0
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:9090:9090"

@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Interactive SVG Sequence Diagram + Fragment-Synced Payload Inspector
+   Use alongside sequence-diagram.js and Reveal.js fragments.
+   ========================================================================== */
+
+:root {
+  --seq-ink: var(--slide-ink, #0f172a);
+  --seq-muted: var(--slide-muted, #475569);
+  --seq-border: var(--slide-border, #cbd5e1);
+  --seq-surface: var(--slide-surface, #f8fafc);
+  --seq-highlight: #fef3c7;
+  --seq-sans: var(--slide-font-body, system-ui, -apple-system, sans-serif);
+  --seq-mono: var(--slide-font-mono, ui-monospace, Menlo, Consolas, monospace);
+}
+
+.reveal .slides section.diagram {
+  box-sizing: border-box;
+  height: 720px;
+  padding: 22px 36px 0;
+}
+
+.reveal section.diagram h2 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+
+.reveal section.diagram .lede {
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--seq-muted);
+  margin: 0 0 16px;
+}
+
+.seq-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.seq-col {
+  flex: none;
+}
+
+svg.seq {
+  display: block;
+  overflow: visible;
+}
+
+svg.seq text {
+  font-family: var(--seq-sans);
+  fill: var(--seq-ink);
+}
+
+svg.seq .actor rect {
+  fill: color-mix(in srgb, var(--c) 10%, white);
+  stroke: var(--c);
+  stroke-width: 1.6;
+}
+
+svg.seq .actor .name {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--c);
+  text-anchor: middle;
+}
+
+svg.seq .actor .asub {
+  font-size: 12px;
+  fill: var(--seq-muted);
+  text-anchor: middle;
+}
+
+svg.seq .actor .lifeline {
+  stroke: var(--c);
+  stroke-opacity: 0.4;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 5;
+}
+
+svg.seq .actor.dim {
+  opacity: 0.38;
+}
+
+svg.seq .rowhl {
+  fill: var(--seq-highlight);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+svg.seq .step.current-fragment .rowhl {
+  opacity: 0.85;
+}
+
+svg.seq .numc {
+  fill: #fff;
+  stroke: #94a3b8;
+  stroke-width: 1.4;
+  transition: fill 0.25s, stroke 0.25s;
+}
+
+svg.seq .numt {
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: var(--seq-ink);
+  text-anchor: middle;
+}
+
+svg.seq .step.current-fragment .numc {
+  fill: var(--seq-ink);
+  stroke: var(--seq-ink);
+}
+
+svg.seq .step.current-fragment .numt {
+  fill: #fff;
+}
+
+svg.seq .lbl {
+  font-family: var(--seq-mono);
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--seq-ink);
+  text-anchor: middle;
+}
+
+svg.seq .lbl.prose {
+  font-family: var(--seq-sans);
+  font-size: 14.5px;
+}
+
+svg.seq .sub {
+  font-size: 12px;
+  fill: var(--seq-muted);
+  text-anchor: middle;
+}
+
+svg.seq .lbl,
+svg.seq .sub,
+svg.seq .dtext {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+svg.seq .step.current-fragment .lbl,
+svg.seq .step.current-fragment .sub {
+  stroke: var(--seq-highlight);
+}
+
+svg.seq .arrow line {
+  stroke: var(--c);
+  stroke-width: 2.2;
+}
+
+svg.seq .res .arrow line {
+  stroke-dasharray: 7 5;
+}
+
+svg.seq .note .arrow line {
+  stroke-dasharray: 1.5 5;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+}
+
+svg.seq .act .arrow line {
+  stroke-width: 1.6;
+}
+
+svg.seq .packet {
+  fill: var(--c);
+  opacity: 0;
+}
+
+svg.seq .step.current-fragment .packet {
+  animation: seq-travel 0.9s cubic-bezier(0.45, 0, 0.25, 1) 0.1s both;
+}
+
+@keyframes seq-travel {
+  0% { opacity: 0; transform: translateX(0); }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(var(--dx)); }
+}
+
+svg.seq .step.visible .arrow {
+  animation: seq-draw 0.5s ease-out both;
+}
+
+svg.seq .step.visible .arrow.rtl {
+  animation-name: seq-draw-rtl;
+}
+
+@keyframes seq-draw {
+  from { clip-path: inset(-14px 100% -14px -14px); }
+  to { clip-path: inset(-14px -14px -14px -14px); }
+}
+
+@keyframes seq-draw-rtl {
+  from { clip-path: inset(-14px -14px -14px 100%); }
+  to { clip-path: inset(-14px -14px -14px -14px); }
+}
+
+svg.seq .step.visible .lbl,
+svg.seq .step.visible .sub {
+  animation: seq-fade-in 0.35s 0.2s both;
+}
+
+@keyframes seq-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+svg.seq .selfbox {
+  fill: color-mix(in srgb, var(--c) 12%, white);
+  stroke: var(--c);
+  stroke-width: 1.5;
+}
+
+svg.seq .selflbl {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--c);
+  text-anchor: middle;
+}
+
+svg.seq .step.visible .selfg {
+  animation: seq-pop 0.4s ease-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes seq-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+svg.seq .sub.side {
+  text-anchor: start;
+}
+
+svg.seq .sub.side.left {
+  text-anchor: end;
+}
+
+svg.seq .divider line {
+  stroke: #94a3b8;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+svg.seq .divider rect {
+  fill: #f1f5f9;
+  stroke: #94a3b8;
+  stroke-width: 1.2;
+}
+
+svg.seq .dtext {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--seq-ink);
+  text-anchor: middle;
+}
+
+/* Payload / code inspector panel synced to the active step */
+.panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 520px;
+}
+
+.panel .card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--seq-surface);
+  border: 1px solid var(--seq-border);
+  border-top: 4px solid var(--c, #94a3b8);
+  border-radius: 12px;
+  padding: 12px 16px 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.05);
+  max-height: 520px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.reveal .panel .card.fragment {
+  transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+.reveal .panel .card.fragment.visible {
+  transform: none;
+}
+
+.reveal .panel > .card.fragment.visible:not(.current-fragment) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.reveal .panel:has(.card.visible) .card.base {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.panel .cap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.panel .cap .no {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--seq-ink);
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.panel .cap .dir {
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--c);
+  white-space: nowrap;
+}
+
+.reveal .panel pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  width: auto;
+  font-size: 1em;
+}
+
+.reveal .panel pre code {
+  font-family: var(--seq-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: none;
+  overflow: visible;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.panel .note {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--seq-ink);
+  margin: 10px 0 0;
+}
+
+/* Print / PDF mode: show all diagram steps cleanly without mid-animation clipping */
+@media print {
+  svg.seq .step,
+  svg.seq .divider,
+  svg.seq .arrow,
+  svg.seq .lbl,
+  svg.seq .sub,
+  svg.seq .selfg {
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  svg.seq .packet {
+    display: none !important;
+  }
+}

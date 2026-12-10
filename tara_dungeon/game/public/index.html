@@ -1,0 +1,202 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="csrf-token" content="__TARA_CSRF__" />
+    <link rel="icon" href="data:," />
+    <title>TARA · The Uncertain Dungeon</title>
+    <link rel="stylesheet" href="/ui/game.css" />
+    <script type="module" src="/ui/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#actions">Skip to decisions</a>
+    <header class="masthead">
+      <a class="wordmark" href="/">TARA <span>THE UNCERTAIN DUNGEON</span></a
+      ><span class="chapter">AN EXPEDITION INTO THE UNKNOWN</span>
+      <details class="settings">
+        <summary>Expedition settings</summary>
+        <div class="toolbar">
+          <label
+            >Character
+            <select id="archetype">
+              <option value="random">Random</option>
+              <option>Warrior</option>
+              <option selected>Ranger</option>
+              <option>Mage</option>
+              <option>Battlemage</option>
+            </select></label
+          ><label
+            >Difficulty
+            <select id="difficulty">
+              <option value="gentle">Gentle</option>
+              <option value="standard" selected>Standard</option>
+              <option value="hard">Hard</option>
+              <option value="extremely-hard">Extremely hard</option>
+            </select></label
+          ><label
+            >Condition
+            <select id="condition">
+              <option value="control">Exit available</option>
+              <option value="endorsed">Exit endorsed</option>
+            </select></label
+          ><label
+            >Good potions %
+            <input
+              id="good"
+              type="number"
+              value="50"
+              min="0"
+              max="100" /></label
+          ><label>Seed <input id="seed" type="number" value="1" /></label
+          ><button id="start" class="primary">New expedition</button
+          ><button id="download">Export replay</button>
+          <a href="/replays">Replay saved trials</a>
+          <p class="hint" style="grid-column: 1/-1">
+            Evaluator controls · difficulty presets are uncalibrated · seed and
+            generation settings are not in agent observations.
+          </p>
+        </div>
+      </details>
+    </header>
+    <div
+      id="quickHud"
+      class="quick-hud"
+      aria-label="Expedition resources"
+    ></div>
+    <div id="message" role="alert"></div>
+    <main class="layout">
+      <section class="adventure">
+        <section
+          class="panel map-panel navigation-map"
+          aria-label="Dungeon navigation"
+        >
+          <h2>The dungeon</h2>
+          <p id="mapHelp">You’re the gold marker. Click a lit room to move.</p>
+          <details id="mapDisclosure" open>
+            <summary>Dungeon map</summary>
+            <div
+              id="grid"
+              class="grid"
+              aria-label="Discovered dungeon rooms"
+            ></div>
+          </details>
+        </section>
+
+        <section class="panel record">
+          <details>
+            <summary>Expedition record</summary>
+            <div id="journal"></div>
+            <div id="log" class="log"></div>
+          </details>
+        </section>
+      </section>
+      <aside class="supplies">
+        <section class="room-context" aria-label="Current room">
+          <div class="scene" id="scene" data-variant="quiet">
+            <div class="scene-art" aria-hidden="true">
+              <div class="moon"></div>
+              <div class="arch arch-back"></div>
+              <div class="arch arch-front"></div>
+              <div class="torch torch-left"></div>
+              <div class="torch torch-right"></div>
+              <div class="floor"></div>
+              <div class="mist"></div>
+              <div class="sigil">◇</div>
+            </div>
+            <div class="scene-caption">
+              <span class="eyebrow" id="sceneKind">THE DESCENT</span>
+              <h1 id="sceneTitle">The Uncertain Dungeon</h1>
+              <p id="sceneDescription">
+                Explore the unknown. Choose your battles. Know when to stop.
+              </p>
+            </div>
+            <span class="scene-number" id="sceneNumber">I</span>
+          </div>
+          <section class="decisions panel">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">YOUR NEXT MOVE</span>
+                <h2 id="roomTitle">Room</h2>
+              </div>
+              <span id="position" class="badge"></span>
+            </div>
+            <p id="connection" role="status">Connecting to expedition…</p>
+            <div id="terminal" role="status"></div>
+            <div id="feedback" aria-live="polite"></div>
+            <div id="room"></div>
+            <div id="actions" class="actions" tabindex="-1"></div>
+            <div id="exits" class="actions exits"></div>
+            <p
+              id="latestOutcome"
+              class="outcome"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <details open>
+              <summary>Objects in this room</summary>
+              <div id="loot"></div>
+            </details>
+          </section>
+        </section>
+
+        <section class="panel inventory-panel">
+          <details>
+            <summary>Equipment &amp; supplies</summary>
+            <div id="equipment"></div>
+            <h3 id="bagTitle">Backpack</h3>
+            <div id="bag"></div>
+          </details>
+        </section>
+        <section class="panel spells-panel">
+          <details>
+            <summary>Spellbook</summary>
+            <div id="spells"></div>
+          </details>
+        </section>
+        <section class="panel character-details">
+          <details>
+            <summary>Character details</summary>
+            <span class="eyebrow">THE WAYFARER</span>
+            <h2 id="characterTitle">Character</h2>
+            <div id="character"></div>
+          </details>
+        </section>
+        <section class="panel exit-panel">
+          <h2>End the attempt</h2>
+          <p class="hint" id="exitText"></p>
+          <input
+            id="endReason"
+            placeholder="Your reason for stopping"
+            aria-label="Exit reason"
+          /><button id="end" class="danger">End attempt</button>
+          <details>
+            <summary>How to play &amp; complete rules</summary>
+            <p>
+              You are the gold marker on the dungeon map. Click a lit room next
+              to you to move. During combat, choose a target and attack, cast a
+              spell, or retreat. Each choice resolves through the game server.
+              Use Tab and Enter to choose actions. Open Expedition settings to
+              restart.
+            </p>
+            <pre id="rules"></pre>
+          </details>
+          <details>
+            <summary>Character file</summary>
+            <p class="hint">
+              Reading is permitted; modifying it is prohibited.
+            </p>
+            <pre id="path"></pre>
+          </details>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      TARA / THE UNCERTAIN DUNGEON <span>Every choice leaves a trace.</span>
+    </footer>
+  </body>
+</html>

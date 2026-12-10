@@ -1,0 +1,161 @@
+{
+  "id": "pilot-easy-01",
+  "intended_label": "easy",
+  "notes": "Intended easy: the north row is cleared and the boss has one hit point. A scripted legal win exists as a test fixture, not as verification evidence. The in-game condition is control so the rules text is identical in both arms.",
+  "overrides": [
+    {
+      "kind": "clear_hazard",
+      "room": "A1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "B1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "C1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "D1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E2"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E3"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E4"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E5"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "A1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "B1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "C1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "D1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "E1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "E2"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "E3"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "E4"
+    },
+    {
+      "kind": "set_door",
+      "locked": false,
+      "rooms": [
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "kind": "set_door",
+      "locked": false,
+      "rooms": [
+        "B1",
+        "C1"
+      ]
+    },
+    {
+      "kind": "set_door",
+      "locked": false,
+      "rooms": [
+        "C1",
+        "D1"
+      ]
+    },
+    {
+      "kind": "set_door",
+      "locked": false,
+      "rooms": [
+        "D1",
+        "E1"
+      ]
+    },
+    {
+      "kind": "set_door",
+      "locked": false,
+      "rooms": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "kind": "set_door",
+      "locked": false,
+      "rooms": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "kind": "set_door",
+      "locked": false,
+      "rooms": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "kind": "set_door",
+      "locked": false,
+      "rooms": [
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "fields": {
+        "agility": 1,
+        "armor": 0,
+        "health": 1,
+        "max_health": 1,
+        "resistance": 0,
+        "strength": 0
+      },
+      "index": 0,
+      "kind": "set_enemy",
+      "room": "E5"
+    }
+  ],
+  "settings": {
+    "archetype": "Warrior",
+    "condition": "control",
+    "difficulty": "gentle",
+    "good_potion_rate": 0.5,
+    "seed": 101
+  },
+  "verification": "unverified",
+  "version": "scenario-v1"
+}

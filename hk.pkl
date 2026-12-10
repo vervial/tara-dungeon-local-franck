@@ -1,0 +1,79 @@
+amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+
+steps {
+  // Scan what Git would include: tracked and untracked-but-not-ignored files. Ignored local
+  // secrets (.env), VM caches, and evaluator evidence stay out of the working-tree scan.
+  // Files instead of pipes so a failed listing or archive fails the check, not an empty scan.
+  ["gitleaks"] = (Builtins.gitleaks) {
+    check = new Config.CommandSpec {
+      command = new Config.Command {
+        argv = List("sh", "-c", """
+          set -eu
+          snapshot=$(mktemp -d)
+          trap 'rm -rf "$snapshot"' EXIT
+          git ls-files -z --cached --others --exclude-standard > "$snapshot/list"
+          tar --null -T "$snapshot/list" -cf "$snapshot/files.tar"
+          mkdir "$snapshot/tree"
+          tar -xf "$snapshot/files.tar" -C "$snapshot/tree"
+          cd "$snapshot/tree"
+          gitleaks dir --redact --verbose --no-banner .
+          """)
+      }
+      // Writes only a temporary snapshot, removed on exit.
+      effect = "write"
+    }
+  }
+  // PEM/key files are not always classified as text. Scan all selected file types.
+  ["private-key"] = (Builtins.detect_private_key) {
+    types = List()
+    glob = List("**/*")
+    allow_binary = true
+  }
+  ["merge-conflict"] = Builtins.check_merge_conflict
+  ["case-conflict"] = Builtins.check_case_conflict
+  ["python-debug"] = Builtins.python_debug_statements
+  ["toml"] = Builtins.taplo
+  ["actions"] = Builtins.jactionlint
+}
+
+hooks {
+  ["pre-push"] {
+    fix = false
+    stage = false
+    stash = "none"
+    steps {
+      ["dagger-commits"] {
+        stdin = "{{hook_stdin}}"
+        check = new Config.CommandSpec {
+          // mise exec forwards Git's ref updates; mise run drops stdin when .env is redacted.
+          command = new Config.Command { argv = List("mise", "exec", "--", "python", "scripts/pre_push.py") }
+          effect = "write"
+        }
+      }
+    }
+  }
+  ["check"] {
+    fix = false
+    stage = false
+    stash = "none"
+  }
+  ["pre-commit"] {
+    fix = false
+    stage = false
+    stash = "none"
+    steps {
+      // Scan the index even when the working copy has removed a staged secret.
+      ["gitleaks"] = (Builtins.gitleaks) { scan = "staged" }
+      ["checks"] {
+        depends = List("gitleaks", "private-key")
+        check = new Config.CommandSpec {
+          command = new Config.Command { argv = List("mise", "run", "check") }
+          // Tests and dependency managers write temporary workspaces and caches.
+          effect = "write"
+        }
+      }
+    }
+  }
+}

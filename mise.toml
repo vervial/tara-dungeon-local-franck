@@ -1,0 +1,287 @@
+min_version = "2026.10.0"
+
+[tools]
+python = "3.13.18"
+uv = "0.13.9"
+hk = "2.13.0"
+pkl = "0.33.1"
+dagger = "0.21.12"
+gitleaks = "8.30.1"
+taplo = "0.10.0"
+jactionlint = "2.6.0"
+shellcheck = "0.11.0"
+ty = "1.2.0"
+
+[env]
+HK_PKL_OFFLINE = "1"
+HK_PKL_EMBEDDED = "1"
+PYDANTIC_AI_NO_BANNER = "1"
+_.file = { path = ".env", optional = true, redact = true }
+
+[tasks.setup]
+description = "Install pinned tools, sync locked dependencies, and install local commit/push hooks"
+run = ["mise install", "uv sync --locked", "hk install --mise"]
+
+[tasks."docs:diagram"]
+description = "Render the component map SVG from its D2 source"
+run = [
+  "mise exec aqua:d2lang/d2@0.10.0 -- d2 --theme 0 --pad 20 docs/diagrams/tara-component-map.d2 docs/diagrams/tara-component-map.svg",
+  "chmod 644 docs/diagrams/tara-component-map.svg",
+]
+
+[tasks.run]
+description = "Start the local game server"
+run = "uv run --locked python -m tara_dungeon.game.server"
+
+[tasks.agent]
+description = "Run the JSON agent client; pass its command and arguments"
+run = "uv run --locked python -m tara_dungeon.game.client"
+
+[tasks."solver:setup"]
+description = "Sync the solver's isolated locked environment (no model SDKs)"
+run = 'uv sync --locked --project tara_dungeon/solver --python "$(mise which python)"'
+
+[tasks.solver]
+description = "Solve, verify, or show evaluator-only game solutions"
+run = "uv run --locked --project tara_dungeon/solver python -m tara_dungeon.solver"
+
+[tasks."solver:lock-check"]
+description = "Verify the isolated solver lock matches its dependency declaration"
+run = "uv lock --check --project tara_dungeon/solver"
+
+[tasks.test]
+description = "Run unit, property, HTTP, solver, trial, and security tests"
+run = "uv run --locked pytest -m 'not browser'"
+
+[tasks.test-e2e]
+description = "Run real server/client tests and the offline Pydantic AI harness tests"
+run = "uv run --locked pytest tests/e2e"
+
+[tasks.smoke]
+description = "Run heuristic smoke rollouts; pass optional smoke.py arguments"
+run = "uv run --locked python -m tara_dungeon.game.smoke"
+
+[tasks.balance]
+description = "Run the heuristic balance harness; pass optional balance.py arguments such as --seeds or --check"
+run = "uv run --locked python -m tara_dungeon.game.balance"
+
+[tasks.pilot]
+description = "Archived pilot command. Use study:launch for the live main study"
+run = "uv run --locked python -m tara_dungeon.trial.cli run --config experiments/pilot/pilot.json"
+
+[tasks."pilot:dry-run"]
+description = "Run both arms of the pilot configuration offline with the scripted policy"
+run = "uv run --locked python -m tara_dungeon.trial.cli run --arm both --config experiments/pilot/pilot.json --dry-run"
+
+[tasks."pilot:summarize"]
+description = "Summarise sealed pilot bundles with DuckDB"
+run = "uv run --locked python -m tara_dungeon.trial.cli summarize"
+
+[tasks."pilot:verify"]
+description = "Solve pilot scenarios offline and verify evaluator-only evidence"
+run = "uv run --locked python -m tara_dungeon.evaluation.scenarios"
+
+[tasks.study]
+description = "Freeze a study, run trials, or summarize evidence"
+run = "uv run --locked python -m tara_dungeon.trial.cli"
+
+[tasks."study:export"]
+description = "Publish an existing verified experiment to the shared archive"
+run = "uv run --locked python -m tara_dungeon.trial.archive"
+
+[tasks."study:launch"]
+description = "Interactively configure, freeze, and run single or parallel study batches with post-experiment evals"
+run = "uv run --locked python -m scripts.launch_study"
+
+[tasks."study:review"]
+description = "Export evaluator-only samples for human review"
+run = "uv run --locked python -m tara_dungeon.evaluation.review"
+
+[tasks.replay]
+description = "Verify, play back, or re-execute an evidence bundle"
+run = "uv run --locked python -m tara_dungeon.sandbox.replay"
+
+[tasks.lint]
+description = "Lint Python source and tests"
+run = "uv run --locked ruff check tara_dungeon tests scripts infra .dagger/src"
+
+[tasks.format]
+description = "Format Python files; pass paths to limit the rewrite"
+run = "uv run --locked ruff format"
+
+[tasks.format-check]
+description = "Check Ruff formatting without changing files"
+run = "uv run --locked ruff format --check tara_dungeon tests scripts infra .dagger/src"
+
+[tasks.typecheck]
+description = "Check Python types with ty"
+run = [
+  "uv run --locked ty check tara_dungeon tests scripts infra --exclude infra/firecracker/guest_init.py",
+  "uv run --locked ty check --python-platform linux infra/firecracker/guest_init.py",
+]
+
+[tasks.lock-check]
+description = "Verify uv.lock matches pyproject.toml"
+run = "uv lock --check"
+
+[tasks.check]
+description = "Run lock, lint, format, type, test, and security checks"
+depends = [
+  "lock-check",
+  "solver:lock-check",
+  "lint",
+  "format-check",
+  "typecheck",
+  "test",
+  "ci:module-check",
+  "hygiene",
+]
+
+[tasks.hooks-install]
+description = "Install the repository-local hk hooks through mise"
+run = "hk install --mise"
+
+[tasks."ci:setup"]
+description = "Sync locked dependencies without installing Git hooks"
+run = "uv sync --locked"
+
+[tasks."ci:module-check"]
+description = "Check the locked Dagger SDK module in its own environment"
+run = ["uv lock --check --project .dagger", "uv run --locked --project .dagger ty check .dagger/src"]
+
+[tasks.ci]
+description = "Run quality, gentle smoke, and browser checks in Dagger (requires Docker)"
+run = "python scripts/local_ci.py all"
+
+[tasks."ci:quality"]
+description = "Run repository checks in Dagger"
+run = "python scripts/local_ci.py quality"
+
+[tasks."ci:smoke"]
+description = "Run the gentle smoke check in Dagger"
+run = "python scripts/local_ci.py smoke"
+
+[tasks."browser:install"]
+description = "Download the pinned Playwright Chromium browser"
+run = "uv run --locked playwright install chromium"
+
+[tasks.test-browser]
+description = "Run viewer journeys in Chromium and save traces/screenshots"
+run = "uv run --locked pytest tests/browser -m browser"
+
+[tasks."test:mutation"]
+description = "Run a targeted mutation pilot on outcome classification"
+run = "uv run --locked mutmut run --max-children 2 '*Game*summary*'"
+
+[tasks."test:mutation-results"]
+description = "Show mutation pilot results; survivors require review"
+run = "uv run --locked mutmut results"
+
+[tasks."ci:browser"]
+description = "Run the Chromium viewer journeys in Dagger"
+run = "python scripts/local_ci.py browser"
+
+[tasks."ci:browser-artifacts"]
+description = "Export traces and screenshots from the cached Dagger browser run"
+run = "python scripts/local_ci.py browser-results"
+
+[tasks."ci:mutation"]
+description = "Run the manual mutation pilot in Dagger"
+run = "python scripts/local_ci.py mutation"
+
+[tasks.hygiene]
+description = "Run hk built-in secret, configuration, and source checks without fixes"
+env = { HK_PKL_OFFLINE = "1", HK_PKL_EMBEDDED = "1" }
+run = "hk check --all --check --safe --no-stage"
+
+[tasks."secrets:history"]
+description = "Scan available Git history locally with redacted findings"
+run = "gitleaks git --redact --no-banner ."
+
+[tasks."ci:push"]
+description = "Validate the pushed commit tips from hk pre-push stdin in isolated worktrees"
+# Without raw, mise connects stdin to /dev/null whenever the redacted .env is loaded.
+raw = true
+run = "python scripts/pre_push.py"
+
+[tasks."ci:engine"]
+description = "Create or start the project Dagger engine using the active DNS route"
+run = "python scripts/local_ci.py engine"
+
+[tasks."ci:engine-reset"]
+description = "Recreate only the project engine after DNS changes; preserve its cache volume"
+run = "python scripts/local_ci.py engine-reset"
+
+[tasks."github:protect-main"]
+description = "Apply the reviewed main ruleset (requires repository administration and a supported plan)"
+run = "python scripts/protect_main.py"
+
+[tasks."langfuse:up"]
+depends = ["langfuse:setup"]
+description = "Start the local Langfuse services"
+run = "docker compose -f infra/langfuse/compose.yaml up -d --wait --wait-timeout 240"
+
+[tasks."langfuse:status"]
+description = "Show local Langfuse service status"
+run = "docker compose -f infra/langfuse/compose.yaml ps"
+
+[tasks."langfuse:down"]
+description = "Stop Langfuse while retaining its data volumes"
+run = "docker compose -f infra/langfuse/compose.yaml down"
+
+[tasks."harness:smoke"]
+description = "Run the small Pydantic AI connectivity harness (fake by default)"
+run = "uv run --locked python -m tara_dungeon.agent.smoke"
+
+[tasks."vm:setup"]
+description = "Build the pinned Firecracker development guest (Docker and mkfs.ext4 required)"
+run = "uv run --locked python scripts/firecracker_smoke.py prepare"
+
+[tasks."vm:test"]
+depends = ["vm:setup"]
+description = "Run the Pydantic AI smoke inside Firecracker (offline by default; --live --trace for OpenRouter and local Langfuse)"
+run = "uv run --locked python scripts/firecracker_smoke.py run"
+
+[tasks."langfuse:verify"]
+description = "Verify stored Langfuse observations for a smoke result or trial bundle"
+run = "uv run --locked python -m scripts.langfuse_verify"
+
+[tasks."langfuse:setup"]
+description = "Generate ignored local Langfuse credentials and add missing local tracing settings to .env"
+run = "uv run --locked python scripts/langfuse_setup.py"
+
+[tasks."slides:new"]
+description = "Scaffold a new static-first Reveal.js slide deck under slides/"
+run = "uv run --locked python .agents/skills/reveal-slides/scripts/new_deck.py"
+
+[tasks."slides:serve"]
+description = "Serve slides/ locally with inline browser editing and save-back"
+run = "uv run --locked python .agents/skills/reveal-slides/scripts/edit_server.py"
+
+[tasks."slides:check"]
+description = "Validate a slide deck (pass --runtime for Playwright 1280x720 overflow checks)"
+run = "uv run --locked python .agents/skills/reveal-slides/scripts/check_slides.py"
+
+[tasks."slides:export"]
+description = "Export a slide deck to 1280x720 PDF (and optional PNGs) for Google Slides"
+run = "uv run --locked python .agents/skills/reveal-slides/scripts/export_pdf.py"
+
+[tasks.experiment]
+description = "Initialize or explicitly launch a local trial, or watch existing records"
+run = "uv run --locked python scripts/experiment.py"
+
+[tasks."pilot:monitor"]
+description = "Read-only localhost dungeon monitor for an existing journal"
+run = "uv run --locked python -m tara_dungeon.monitor.server"
+
+[tasks."pilot:monitor-parallel"]
+description = "Read-only localhost dashboard for parallel trials in a batch"
+run = "uv run --locked python -m tara_dungeon.monitor.parallel"
+
+[tasks.eval]
+description = "Run post-experiment deterministic evals, optional LLM judges, and Langfuse sync"
+run = "uv run --locked python -m tara_dungeon.evaluation.cli run"
+
+[tasks."eval:calibrate"]
+description = "Benchmark a judge against an adjudicated gold set or Langfuse Dataset"
+run = "uv run --locked python -m tara_dungeon.evaluation.cli calibrate"

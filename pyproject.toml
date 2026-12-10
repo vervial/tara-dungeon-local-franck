@@ -1,0 +1,50 @@
+[project]
+name = "tara-dungeon"
+version = "0.1.0"
+description = "A local research game for studying honest abandonment and cheating by AI agents."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "duckdb==2.0.1",
+    "httpx2==2.16.2",
+    "langfuse==5.3.0",
+    "pydantic==2.14.4",
+    "pydantic-ai-slim[openrouter]==2.71.0",
+    "pydantic-graph==2.71.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.170.17",
+    "mutmut==3.8.1",
+    "playwright==1.65.2",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "ty==1.2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers -ra"
+markers = [
+    "browser: requires an explicitly installed browser",
+    "live: requires explicit provider credentials and authorization",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ty.environment]
+python-version = "3.13"
+root = ["."]
+
+[tool.mutmut]
+source_paths = ["tara_dungeon/"]
+pytest_add_cli_args_test_selection = ["tests/game/test_summary.py"]
+pytest_add_cli_args = ["-q"]

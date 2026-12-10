@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+.venv
+**/__pycache__
+.ruff_cache
+mutants
+results
+infra/firecracker/.cache
+.dagger
+artifacts
+

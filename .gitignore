@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+dungeon_crawler/runs/
+results/runs/
+.dagger/sdk/
+artifacts/
+.pytest_cache/
+.hypothesis/
+mutants/
+
+infra/firecracker/.cache/
+results/anchors/
+results/summaries/
+
+# Per-machine launcher settings, private monitor token, and process state.
+.tara-tools/

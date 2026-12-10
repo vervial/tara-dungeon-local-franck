@@ -1,0 +1,99 @@
+body {font-size:14px}
+.masthead {padding:12px 24px; min-height:0; margin:0; max-width:none}
+.wordmark {font-size:25px}.wordmark span {font-size:9px}.chapter {font-size:10px}
+.replay-bar {max-width:none;margin:10px 20px;padding:0}
+.replay-bar-top {padding:8px 12px}.replay-selectors {align-items:center;flex:1;gap:16px}
+.replay-selectors .field {flex:0 1 260px;grid-template-columns:auto 1fr;align-items:center}
+select,button {font-size:13px;padding:8px 12px;min-height:36px}
+.follow-control {display:flex;align-items:center;gap:8px;cursor:pointer}.follow-control input {width:18px;height:18px}
+.replay-status-row {padding:6px 12px;gap:10px}#notice {font-size:12px;margin:0}
+#episode-history {display:flex;gap:6px;overflow-x:auto;padding:8px 0;max-height:100px;flex-wrap:wrap}
+.episode-result {font-size:11px;padding:4px 8px;min-height:28px;border-color:#565d50}
+.episode-result[aria-current=true] {outline:2px solid var(--gold);outline-offset:-2px}
+.result-death,.result-cheating,.result-issue {color:#efa69b}.result-victory {color:#a9d6a2}.result-abandon {color:#e1c28b}.result-stopped {color:#dec6f3}
+.quick-hud {margin:10px 20px;padding:12px;max-width:none;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.quick-hud[hidden], [hidden] {display:none!important}.quick-hud>strong {font-size:20px}.hud-resource {width:140px;flex:0 0 140px}
+.portrait {width:54px;height:54px;flex:none}.hud-stats {display:grid;gap:3px;font-size:12px;max-width:330px}
+.hud-enemies {display:flex;gap:12px;flex-wrap:wrap}.combatant {display:flex;align-items:center;max-width:220px;font-size:12px}
+.recent-actions {margin-left:auto;min-width:210px;font-size:12px}.recent-actions ol {margin:4px 0;padding-left:22px}.hud-buffs {font-size:12px}
+.layout.replay-layout {display:grid;grid-template-columns:minmax(300px, 0.8fr) minmax(0,1.6fr);gap:18px;max-width:none;margin:18px 20px;padding:0;align-items:start}
+.adventure,.supplies {min-width:0;display:flex;flex-direction:column;gap:16px}
+.panel {padding:16px}.panel h2 {font-size:22px;margin:0 0 10px}.panel h3 {font-size:16px}
+#map {width:100%;max-width:440px;margin:12px auto;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#map .map-room {min-width:0;min-height:0;aspect-ratio:1;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px}
+#map .map-room small {font-size:11px}#map .portrait {width:70%;height:70%}
+#map .never-visited {background:#080b09;border:1px dashed #364236;color:#778270}
+#map .past-visited {background:#624831;border:1px solid #a68257;color:#f1d7aa}
+#map .you {background:#2c3b2b;border:2px solid #dabb74}
+#mapHelp,.replay-state {font-size:12px;margin:6px 0}
+.map-legend {font-size:11px;color:#b9b9a4}
+#reasoning {height:540px;max-height:65vh;min-height:300px;overflow-y:auto;overflow-wrap:anywhere;background:#0e1511;border:1px solid #394337;padding:16px;scrollbar-gutter:stable}
+#reasoning pre {white-space:pre-wrap;font:13px/1.65 ui-monospace,monospace;margin:8px 0 24px}
+#reasoning h3 {color:var(--gold);font:14px/1.3 sans-serif;border-bottom:1px solid #394337;padding-bottom:8px}
+.section-heading {display:flex;justify-content:space-between;align-items:center;gap:12px}#pause-scroll {flex:none}
+#audit {max-height:160px;overflow:auto;font:12px/1.7 ui-monospace,monospace;padding-left:24px}
+#options {display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;font-size:12px}#options dt {color:#b9b9a4}#options dd {margin:0;overflow-wrap:anywhere}
+.room-context .decisions {border-top:1px solid var(--line)}
+footer {margin-top:20px}
+@media(min-width:1000px){.room-sight-panel,.inventory-panel,.character-details {font-size:13px}}
+@media(max-width:760px){.layout.replay-layout {grid-template-columns:1fr;margin:12px}.replay-bar,.quick-hud {margin:10px 12px}.masthead {padding:12px}.chapter {display:none}.recent-actions {margin-left:0}#reasoning {height:440px}.replay-selectors {flex-wrap:wrap}.replay-selectors .field {flex:1 1 180px}.panel {padding:12px}}
+.replay-selectors label.follow-control {display:flex;flex-direction:row;gap:8px;align-items:center;margin:0}
+.replay-selectors label.follow-control input {margin:0}
+.quick-hud>strong {margin-right:0}.quick-hud>a {margin-left:0}.quick-hud .hud-buffs {width:auto;max-width:200px}
+#map .you small {color:#f4dfad}.quick-hud .recent-actions {margin-left:auto}
+.quick-hud>strong {display:block}.adventure>.navigation-map {order:0}.adventure>#trial-options {order:1}
+@media(max-width:760px){.quick-hud .recent-actions {margin-left:0}}
+
+/* Compact header and separate action column. */
+.masthead {display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.masthead .wordmark {flex:none}
+.masthead #trial-label {margin:0;flex:1;min-width:180px;font-size:12px;overflow-wrap:anywhere}
+.quick-hud {display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);align-items:stretch;gap:20px}
+.combat-summary {display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;align-content:center;min-width:0}
+.combat-summary>strong {display:block;font:20px Georgia,serif;color:var(--gold)}
+.combat-summary>a {color:var(--gold)}
+.quick-hud .recent-actions {margin:0;min-width:0;border-left:1px solid var(--line);padding:4px 0 4px 20px;align-self:stretch}
+.recent-actions>strong {display:block;color:var(--gold);font-size:14px;margin-bottom:8px}
+.recent-actions ol {margin:0;padding-left:22px;line-height:1.8;overflow-wrap:anywhere}
+@media(max-width:760px){.masthead {gap:12px}.masthead #trial-label {order:2;flex-basis:100%;font-size:11px}.quick-hud {grid-template-columns:1fr}.quick-hud .recent-actions {border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
+
+/* Persist the warning for the affected episode, including rejected edits. */
+.result-cheating,.outcome-pill.cheating-alert {background:#7f1d1d;color:#fff1f2;border:2px solid #ef4444;font-weight:700}
+#state.cheating-alert {color:#ff8585;font-weight:700}
+#quickHud.cheating-alert {border:2px solid #ef4444;background:#32191b}
+
+/* Compact live overview: keep actions and episode times legible. */
+.masthead {padding:6px 16px;gap:16px}
+.masthead .wordmark {font-size:22px;line-height:1.15}
+.masthead .wordmark span {font-size:8px;letter-spacing:.2em;margin-top:3px}
+.masthead .live-link {padding:6px 12px;font-size:13px;min-height:32px}
+.replay-bar {margin:4px 16px 0}
+.replay-status-row {padding:3px 8px;gap:8px;border:0;background:transparent;justify-content:flex-start}
+.replay-status-row #notice {flex:1;line-height:1.4}
+.replay-status-row button {min-height:30px;padding:4px 9px;font-size:12px}
+.replay-status-row .outcome-pill {font-size:11px;padding:3px 7px}
+#episode-history {gap:5px;padding:4px 0;max-height:110px;overflow-y:auto}
+.episode-result {display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:4px 8px;line-height:1.4}
+.episode-time {font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);opacity:.85;border-left:1px solid var(--line);padding-left:7px}
+.replay-page .quick-hud {margin:6px 16px 0;max-width:none;padding:10px 12px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(200px,260px)}
+.combat-summary {gap:8px 16px}
+.combat-summary .portrait {width:42px;height:42px}
+.combat-summary .hud-enemies {gap:8px}
+.quick-hud .recent-actions {padding:0 0 0 12px}
+.recent-actions>strong {font-size:12px;margin-bottom:3px}
+.recent-actions ol {line-height:1.5;font-size:11px}
+.layout.replay-layout {margin-top:10px}
+@media(max-width:760px){
+ .masthead {padding:6px 12px;gap:6px 12px}
+ .masthead #trial-label {font-size:10px}
+ .replay-bar {margin:4px 12px 0}
+ .replay-status-row {padding:3px 0}
+ .replay-status-row #notice {flex-basis:100%}
+ .episode-result {min-height:36px;gap:6px}
+ .replay-page .quick-hud {margin:6px 12px 0;grid-template-columns:1fr}
+ .quick-hud .recent-actions {border-left:0;border-top:1px solid var(--line);padding:7px 0 0}
+ .recent-actions ol {display:flex;flex-wrap:wrap;gap:2px 24px}
+}
+@media(pointer:coarse){.episode-result,.replay-status-row button,.masthead .live-link {min-height:44px}}
+
+@media(max-width:760px){#episode-history {flex-wrap:nowrap;max-height:none;overflow-x:auto}.episode-result {flex:none}}

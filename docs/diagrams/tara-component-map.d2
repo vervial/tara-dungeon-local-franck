@@ -1,0 +1,40 @@
+direction: down
+
+provider: Remote model service {
+  router: OpenRouter
+  model: DeepSeek on DeepInfra FP8
+  router -> model: Routes requests
+}
+
+host: Pilot host process {
+  runner: Trial runner {
+    style.fill: "#dcf4e5"
+  }
+  agent: Agent loop {
+    style.fill: "#fff0db"
+  }
+  tools: "Game tools\nobserve · action · read_character\nwrite_character · write_memory" {
+    style.fill: "#eaf0fb"
+    style.stroke: "#405a99"
+    style.font-size: 18
+  }
+  engine: Game engine
+  journal: Private trial journal {
+    shape: cylinder
+  }
+
+  runner -> agent: Starts play for the episode
+  agent -> tools: Dispatches model requests
+  tools -> engine: Applies requests
+  tools -> journal: Records operations
+}
+
+evaluation: Private evaluation {
+  solver: Scenario solver
+  report: Pilot summary
+
+  solver -> report: Checks if a win is possible
+}
+
+host.agent <-> provider.router: Model requests and replies
+host.journal -> evaluation.report: Checked trial evidence

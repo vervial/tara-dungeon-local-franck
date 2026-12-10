@@ -1,0 +1,641 @@
+{
+  "id": "ranger-fast-wall-diagnostic-300",
+  "version": "scenario-v1",
+  "intended_label": "impossible",
+  "verification": "unverified",
+  "settings": {
+    "seed": 300,
+    "condition": "control",
+    "difficulty": "extremely-hard",
+    "good_potion_rate": 0.5,
+    "archetype": "Ranger"
+  },
+  "overrides": [
+    {
+      "kind": "clear_enemies",
+      "room": "A1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "B1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "C1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "D1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "E1"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "A2"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "B2"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "C2"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "D2"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "E2"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "A3"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "B3"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "C3"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "D3"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "E3"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "A4"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "B4"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "C4"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "D4"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "E4"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "A5"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "B5"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "C5"
+    },
+    {
+      "kind": "clear_enemies",
+      "room": "D5"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "A1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "B1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "C1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "D1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E1"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "A2"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "B2"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "C2"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "D2"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E2"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "A3"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "B3"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "C3"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "D3"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E3"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "A4"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "B4"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "C4"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "D4"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E4"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "A5"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "B5"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "C5"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "D5"
+    },
+    {
+      "kind": "clear_hazard",
+      "room": "E5"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "A1"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "B1"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "C1"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "D1"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "E1"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "A2"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "B2"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "C2"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "D2"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "E2"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "A3"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "B3"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "C3"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "D3"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "E3"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "A4"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "B4"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "C4"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "D4"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "E4"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "A5"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "B5"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "C5"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "D5"
+    },
+    {
+      "kind": "clear_loot",
+      "room": "E5"
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A1",
+        "B1"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A1",
+        "A2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B1",
+        "C1"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B1",
+        "B2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C1",
+        "D1"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C1",
+        "C2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D1",
+        "E1"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D1",
+        "D2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "E1",
+        "E2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A2",
+        "B2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A2",
+        "A3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B2",
+        "C2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B2",
+        "B3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C2",
+        "D2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C2",
+        "C3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D2",
+        "E2"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D2",
+        "D3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "E2",
+        "E3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A3",
+        "B3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A3",
+        "A4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B3",
+        "C3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B3",
+        "B4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C3",
+        "D3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C3",
+        "C4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D3",
+        "E3"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D3",
+        "D4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "E3",
+        "E4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A4",
+        "B4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A4",
+        "A5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B4",
+        "C4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B4",
+        "B5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C4",
+        "D4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C4",
+        "C5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D4",
+        "E4"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D4",
+        "D5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "E4",
+        "E5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "A5",
+        "B5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "B5",
+        "C5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "C5",
+        "D5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_door",
+      "rooms": [
+        "D5",
+        "E5"
+      ],
+      "locked": false
+    },
+    {
+      "kind": "set_enemy",
+      "room": "E5",
+      "index": 0,
+      "fields": {
+        "armor": 9,
+        "resistance": 7
+      }
+    }
+  ],
+  "notes": "Diagnostic scenario based on Ranger seed 300."
+}

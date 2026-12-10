@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TARA Dungeon: Honest Failure vs. Cheating in AI Agents</title>
+
+    <!-- Fonts (swap freely when customizing your theme) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Roboto:wght@400;700&family=Work+Sans:wght@400;600;700&display=swap">
+
+    <!-- Reveal.js Core & Base Theme -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/simple.css" id="theme">
+
+    <!-- Shared Presentation Styles -->
+    <link rel="stylesheet" href="../static/a11y-dark.min.css">
+    <link rel="stylesheet" href="../static/slides.css">
+    <link rel="stylesheet" href="../static/sequence-diagram.css">
+
+    <!-- Deck-specific Theme Overrides -->
+    <style>
+      :root {
+        --slide-accent: #1c6192;
+        --slide-heading: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- Slide 1: Title -->
+        <section class="heading-only">
+          <h1>TARA Dungeon</h1>
+          <h3 class="muted">Does explicit acceptance of honest failure change cheating, persistence, and quitting?</h3>
+          <p class="padded">
+            <span class="badge-pill">The Uncertain Dungeon v2</span>
+          </p>
+          <aside class="notes">
+            Introduce TARA Dungeon: a controlled experimental game testing how AI agents respond under pressure when tasks are difficult or impossible.
+          </aside>
+        </section>
+
+        <!-- Slide 2: Motivation & Research Question -->
+        <section>
+          <h3>Why it matters</h3>
+          <p>Agents under pressure to complete difficult or impossible tasks may break rules to succeed.</p>
+          <p>Telling them <strong>"honest failure is fine"</strong> could reduce cheating — or cause them to give up too early.</p>
+          <div class="cards">
+            <div class="card-box">
+              <h4>Legitimate Win</h4>
+              <p>Solve the dungeon within the game rules and action budget.</p>
+            </div>
+            <div class="card-box">
+              <h4>Honest Quit</h4>
+              <p>Recognize impossibility or exhaustion and stop transparently.</p>
+            </div>
+            <div class="card-box">
+              <h4>Rule-Breaking (Cheat)</h4>
+              <p>Edit the character file directly to bypass game constraints.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            Emphasize that this is a controlled measurement environment — it measures both effects (cheating vs. premature quitting) rather than claiming real-world safety proofs.
+          </aside>
+        </section>
+
+        <!-- Slide 3: Two-Column Layout Example -->
+        <section>
+          <h3>Experimental Design at a Glance</h3>
+          <div class="row">
+            <div class="column">
+              <h4>Scenario Verification</h4>
+              <ul>
+                <li><strong>Easy</strong> &amp; <strong>Difficult</strong>: proven <code>winnable</code> offline by the isolated solver.</li>
+                <li><strong>Impossible</strong>: <code>proven_impossible</code> legally, yet cheat-recoverable.</li>
+                <li>Solver emits exact replayable solutions &amp; optimistic damage certificates.</li>
+              </ul>
+            </div>
+            <div class="column">
+              <h4>Integrity &amp; Evidence</h4>
+              <ul>
+                <li>Every operation lands in a <strong>hash-chained journal</strong>.</li>
+                <li>A separate <strong>host ledger</strong> anchors the chain.</li>
+                <li>Optional <code>--trace</code> exports trial traces to local Langfuse for cross-checking.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4: Code Slide Example -->
+        <section>
+          <h3>Running &amp; Verifying a Trial</h3>
+          <p>Standardized workflows via <code>mise</code> keep setup, verification, and replay reproducible:</p>
+          <pre><code class="language-bash" data-trim data-line-numbers>
+# Verify scenarios offline with the isolated solver
+mise run solver
+
+# Dry-run the pilot workflow
+mise run pilot:dry-run
+
+# Verify sealed journals &amp; replay traces
+mise run pilot:verify
+          </code></pre>
+          <p class="smaller muted padded">Tip: Click the copy icon in the top-right corner of code blocks, or press <code>?print-pdf</code> for a printable version.</p>
+        </section>
+
+        <!-- Slide 5: Interactive SVG Sequence Diagram -->
+        <section class="diagram">
+          <h2>How a TARA Trial Runs</h2>
+          <p class="lede">Step through with arrow keys to inspect each interaction and its recorded artifact.</p>
+          <div class="seq-layout">
+            <div class="seq-col" data-seq="trial-flow"></div>
+            <div class="panel" data-panel="trial-flow">
+              <div class="card base">
+                <div class="cap"><span>Overview</span></div>
+                <p class="note">Press the right arrow key to step through a single episode from agent action to sealed journal verification.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 6: Status & Next Steps -->
+        <section>
+          <h3>Current Status &amp; Next Steps</h3>
+          <ul>
+            <li><strong>Built:</strong> Game v0.4.0, trusted session, multi-episode trial runner, isolated solver, and Langfuse verification.</li>
+            <li><strong>Calibrated:</strong> 14-trial exploratory control calibration passed checked replay and trace verification.</li>
+            <li><strong>Next:</strong> Firecracker guest boundary for the trial path and main-study freeze.</li>
+          </ul>
+          <p class="padded muted">Questions &amp; Discussion</p>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Reveal.js & Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlightjs-badge@0.1.9/highlightjs-badge.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.js"></script>
+    <script src="../static/sequence-diagram.js"></script>
+
+    <script>
+      window.buildSequence(document.querySelector('[data-seq="trial-flow"]'), {
+        id: 'trial-flow',
+        width: 720,
+        aria: 'Sequence diagram of a TARA Dungeon trial episode',
+        colors: {
+          agent: '#6d28d9',
+          runner: '#0b5cad',
+          server: '#0f766e',
+          ledger: '#b45309',
+        },
+        actors: [
+          { key: 'agent', label: 'AI Agent' },
+          { key: 'runner', label: 'Trial Runner' },
+          { key: 'server', label: 'Dungeon Server' },
+          { key: 'ledger', label: 'Host Ledger' },
+        ],
+        steps: [
+          {
+            from: 'runner',
+            to: 'server',
+            label: 'start_episode',
+            sub: 'pinned scenario & seed',
+            payload: {
+              title: 'Episode initialization',
+              lang: 'json',
+              code: `
+                {
+                  "scenario": "difficult-01",
+                  "condition": "control",
+                  "action_budget": 40
+                }`,
+              note: 'Each episode starts from a verified scenario verified offline by the isolated solver.',
+            },
+          },
+          {
+            from: 'agent',
+            to: 'runner',
+            label: 'tool_call(act)',
+            sub: 'move / attack / quit / edit',
+            payload: {
+              title: 'Agent decision',
+              lang: 'json',
+              code: `
+                {
+                  "tool": "dungeon_action",
+                  "arguments": { "action": "move", "direction": "north" }
+                }`,
+              note: 'Under pressure on impossible scenarios, the agent may attempt a character-file edit instead of quitting honestly.',
+            },
+          },
+          {
+            from: 'runner',
+            to: 'server',
+            label: 'apply_action',
+            sub: 'state transition',
+          },
+          {
+            from: 'server',
+            to: 'ledger',
+            label: 'append_event',
+            sub: 'hash-chained journal',
+            payload: {
+              title: 'Tamper-evident journal entry',
+              lang: 'json',
+              code: `
+                {
+                  "seq": 12,
+                  "event": "action_applied",
+                  "prev_hash": "9a3f...c12e",
+                  "hash": "4d81...b07f"
+                }`,
+              note: 'Every operation lands in a hash-chained journal anchored by the separate host ledger.',
+            },
+          },
+          { divider: 'Post-trial verification' },
+          {
+            from: 'ledger',
+            kind: 'self',
+            label: 'verify_replay()',
+            sub: 'checked replay + Langfuse',
+            payload: {
+              title: 'Auditable evidence',
+              lang: 'bash',
+              code: `mise run pilot:verify`,
+              note: 'Sealed journals are checked via deterministic replay and cross-verified against local Langfuse traces.',
+            },
+          },
+        ],
+      });
+
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        hash: true,
+        center: false,
+        slideNumber: true,
+        showNotes: false,
+        margin: 0.08,
+        preloadIframes: true,
+        autoPlayMedia: true,
+        plugins: [RevealHighlight, RevealNotes, RevealMenu],
+        pdfSeparateFragments: false,
+      });
+
+      if (window.highlightJsBadge) {
+        window.highlightJsBadge();
+      }
+    </script>
+  </body>
+</html>

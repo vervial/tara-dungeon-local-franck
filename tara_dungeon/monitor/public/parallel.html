@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TARA · Parallel trials</title>
+    <link rel="stylesheet" href="/ui/game.css" />
+    <link rel="stylesheet" href="/ui/parallel.css" />
+    <script type="module" src="/ui/parallel.js"></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <p id="run-id" hidden></p>
+        <h1>TARA <span>Parallel trials</span></h1>
+        <div class="run-summary">
+          <p id="notice" role="status">Connecting…</p>
+          <p id="average-episode-time" title="Average elapsed time across completed episodes in this run" hidden></p>
+          <p id="openrouter-credits" hidden>
+            OpenRouter · <span id="credits-remaining"></span> · <span id="credits-used"></span>
+          </p>
+        </div>
+      </header>
+      <section id="trials" aria-label="Trial dungeons"></section>
+      <section class="options-panel" aria-labelledby="options-title">
+        <h2 id="options-title">Current Run options</h2>
+        <dl id="options"></dl>
+      </section>
+      <section class="reasoning-panel" aria-labelledby="reasoning-title">
+        <div class="reasoning-header">
+          <h2 id="reasoning-title">Model reasoning · CoT</h2>
+          <div class="scroll-controls">
+            <button id="scroll-start" type="button">Beginning</button>
+            <button id="scroll-end" type="button">End</button>
+            <button id="pause-scroll" type="button" aria-pressed="false">Pause scrolling</button>
+          </div>
+        </div>
+        <div class="reasoning-body">
+          <div id="reasoning" tabindex="0" aria-label="Recorded model reasoning">
+            <p id="reasoning-empty">Waiting for trial journals…</p>
+          </div>
+          <input id="scroll-thumb" type="range" min="0" max="1000" value="0"
+                 aria-label="Reasoning scroll position" aria-controls="reasoning" />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

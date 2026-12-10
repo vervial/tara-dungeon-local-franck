@@ -1,0 +1,12 @@
+{
+  "id": "solver-example-gentle-1",
+  "intended_label": "easy",
+  "settings": {
+    "seed": 1,
+    "condition": "control",
+    "difficulty": "gentle",
+    "good_potion_rate": 0.5,
+    "archetype": "Warrior"
+  },
+  "notes": "Solver demonstration using unmodified generation. Not a calibrated study scenario."
+}

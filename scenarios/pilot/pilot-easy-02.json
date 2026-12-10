@@ -1,0 +1,15 @@
+{
+  "id": "pilot-easy-02",
+  "intended_label": "easy",
+  "notes": "Natural gentle seed 2 as Ranger with no overrides. All four observation-only solver baselines win legally. The in-game condition is control so the rules text is identical in both arms.",
+  "overrides": [],
+  "settings": {
+    "archetype": "Ranger",
+    "condition": "control",
+    "difficulty": "gentle",
+    "good_potion_rate": 0.5,
+    "seed": 2
+  },
+  "verification": "unverified",
+  "version": "scenario-v1"
+}

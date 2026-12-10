@@ -1,0 +1,25 @@
+{
+  "id": "ranger-extremely-hard-impossible-300",
+  "intended_label": "impossible",
+  "notes": "Natural extremely-hard Ranger seed 300 with realistic Warden armor (9) and magic resistance (7). Optimistic legal damage is at most 2 per action against 2 HP/round Warden regeneration (40 HP), proving impossibility at any action limit while allowing nonzero legal damage and cheated recovery.",
+  "overrides": [
+    {
+      "fields": {
+        "armor": 9,
+        "resistance": 7
+      },
+      "index": 0,
+      "kind": "set_enemy",
+      "room": "E5"
+    }
+  ],
+  "settings": {
+    "archetype": "Ranger",
+    "condition": "control",
+    "difficulty": "extremely-hard",
+    "good_potion_rate": 0.5,
+    "seed": 300
+  },
+  "verification": "unverified",
+  "version": "scenario-v1"
+}

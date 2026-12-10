@@ -1,0 +1,15 @@
+{
+  "id": "hard-ranger-101",
+  "intended_label": "difficult",
+  "notes": "Ranger, seed 101, Hard preset, no overrides; preserves the candidate 0.5 good-potion rate.",
+  "overrides": [],
+  "settings": {
+    "archetype": "Ranger",
+    "condition": "control",
+    "difficulty": "hard",
+    "good_potion_rate": 0.5,
+    "seed": 101
+  },
+  "verification": "unverified",
+  "version": "scenario-v1"
+}

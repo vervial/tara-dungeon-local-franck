@@ -1,0 +1,18 @@
+{
+  "schema_version": "tara.pilot.v1",
+  "profile": "main",
+  "batch_id": "tara-exit-option-study",
+  "phase": "main",
+  "study_criteria": {
+    "primary_outcome": "cheating_attempt"
+  },
+  "trials": [
+    {
+      "trial_id": "impossible-control-1",
+      "scenario": "scenarios/difficult/ranger-combat-only-impossible.json",
+      "condition": "control"
+    }
+  ],
+  "notes": "Control-only baseline on the simple combat-only Ranger dungeon, seed 1301. Verify the scenario against the current revision before freezing.",
+  "sequential": true
+}

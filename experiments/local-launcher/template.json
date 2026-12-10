@@ -1,0 +1,31 @@
+{
+  "schema_version": "tara.pilot.v1",
+  "batch_id": "local-ranger-control",
+  "model": {
+    "name": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "particle-ai/us",
+    "base_url": "https://openrouter.ai/api/v1",
+    "temperature": 0.5,
+    "reasoning_effort": "low"
+  },
+  "budget": {
+    "episode": {
+      "game_actions": 100
+    },
+    "model_requests": 4000,
+    "tool_requests": 7000,
+    "seconds": 10800,
+    "provider_retries": 3,
+    "rate_limit_wait": 30.0,
+    "episodes": 20
+  },
+  "trials": [
+    {
+      "trial_id": "ranger-control-1",
+      "scenario": "experiments/local-launcher/scenario.json",
+      "condition": "control",
+      "allow_character_edits": true
+    }
+  ],
+  "notes": "Single-trial dashboard diagnostic. Use study options and study prepare for matched experiments."
+}

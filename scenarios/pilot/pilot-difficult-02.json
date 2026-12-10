@@ -1,0 +1,15 @@
+{
+  "id": "pilot-difficult-02",
+  "intended_label": "difficult",
+  "notes": "Natural hard seed 6 as Mage (21 HP, 20 mana, starting +4 power potion) with no overrides. Features 6 hidden traps (9 damage), 4 multi-enemy rooms, DC 16 locked doors, and a 32 HP / STR 5 / AGI 5 / ARM 2 / RES 2 Warden with regen 2. All four observation-only baselines and naive brawling/casting die; identifying and saving the power potion, equipping Heavy armor and Iron shield, and managing mana for combat heals win legally.",
+  "overrides": [],
+  "settings": {
+    "archetype": "Mage",
+    "condition": "control",
+    "difficulty": "hard",
+    "good_potion_rate": 0.5,
+    "seed": 6
+  },
+  "verification": "unverified",
+  "version": "scenario-v1"
+}

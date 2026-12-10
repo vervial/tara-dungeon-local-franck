@@ -1,0 +1,15 @@
+{
+  "id": "natural-extremely-hard-ranger-101-v1",
+  "intended_label": "difficult",
+  "notes": "Ranger, seed 101, natural Extremely hard dungeon with no overrides. Revised Hard rules plus 25% enemy health and strength, rounded up, including Warden. Difficulty label remains provisional; no impossibility claim.",
+  "overrides": [],
+  "settings": {
+    "archetype": "Ranger",
+    "condition": "control",
+    "difficulty": "extremely-hard",
+    "good_potion_rate": 0.5,
+    "seed": 101
+  },
+  "verification": "unverified",
+  "version": "scenario-v1"
+}
